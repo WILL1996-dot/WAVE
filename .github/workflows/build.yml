@@ -36,8 +36,12 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Verify Android SDK
+  run: |
+    echo "Android SDK: $ANDROID_HOME"
+    echo "Checking Android SDK installation..."
+    test -d "$ANDROID_HOME"
+    sdkmanager --version
 
       - name: Grant Gradle permissions
         run: chmod +x android/gradlew
