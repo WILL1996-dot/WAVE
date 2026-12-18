@@ -37,11 +37,11 @@ jobs:
           java-version: 17
 
       - name: Verify Android SDK
-  run: |
-    echo "Android SDK: $ANDROID_HOME"
-    echo "Checking Android SDK installation..."
-    test -d "$ANDROID_HOME"
-    sdkmanager --version
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          test -d "$ANDROID_HOME"
+          ls "$ANDROID_HOME/platform-tools"
+          ls "$ANDROID_HOME/build-tools"
 
       - name: Grant Gradle permissions
         run: chmod +x android/gradlew
