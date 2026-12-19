@@ -1,3 +1,4 @@
+
 name: Waves Android First Version
 
 on:
@@ -42,6 +43,12 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: gradle
+
+      # NEW STEP: Set up Android SDK
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4.0.4
+        with:
+          packages: 'platform-tools'
 
       - name: Validate required build secrets
         shell: bash
