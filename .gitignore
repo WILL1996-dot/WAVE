@@ -4,3 +4,14 @@ dist/
 .env.*
 !.env.example
 .DS_Store
+
+# Waves private/local Android configuration
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+android/app/google-services.json
+**/debug.keystore
+*.jks
+*.keystore
