@@ -46,6 +46,33 @@ jobs:
       - name: Grant Gradle permissions
         run: chmod +x android/gradlew
 
+      - name: Generate Android debug keystore
+        run: |
+          KEYSTORE_PATH="$GITHUB_WORKSPACE/WAVES/app/android/app/debug.keystore"
+
+          mkdir -p "$(dirname "$KEYSTORE_PATH")"
+
+          if [ ! -s "$KEYSTORE_PATH" ]; then
+            keytool -genkeypair \
+              -noprompt \
+              -v \
+              -keystore "$KEYSTORE_PATH" \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+          test -s "$KEYSTORE_PATH"
+
+          keytool -list \
+            -keystore "$KEYSTORE_PATH" \
+            -storepass android \
+            -alias androiddebugkey
+
       - name: Build Android APK
         run: |
           cd android
