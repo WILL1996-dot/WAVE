@@ -65,6 +65,33 @@ jobs:
       - name: Sync Capacitor Android project
         run: npx cap sync android
 
+            - name: Generate temporary CI debug keystore
+        shell: bash
+        run: |
+          KEYSTORE_PATH="$GITHUB_WORKSPACE/WAVES/app/android/app/debug.keystore"
+
+          mkdir -p "$(dirname "$KEYSTORE_PATH")"
+
+          if [ ! -f "$KEYSTORE_PATH" ]; then
+            echo "Generating Android debug keystore..."
+
+            keytool -genkeypair \
+              -v \
+              -keystore "$KEYSTORE_PATH" \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          else
+            echo "Debug keystore already exists."
+          fi
+
+          test -s "$KEYSTORE_PATH"
+          echo "Debug keystore is ready."
+
       - name: Build debug APK
         working-directory: android
         run: |
